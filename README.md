@@ -2,8 +2,8 @@
 
 **Roger Cooperman · A.E. Petrunina V.V.** — XISOSIS Institutional Research Paper, Vienna, 26 December 2026
 
-- GitHub: https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]
-- DOI: https://doi.org/10.5281/zenodo.[DOI-PLACEHOLDER]
+- GitHub: https://github.com/teknoquants/-log-p
+- DOI: https://doi.org/10.5281/zenodo.25682803
 
 ## The object
 
@@ -32,7 +32,7 @@ This paper consolidates and corrects earlier working manuscripts on the Wilson-l
 
 ## Citation
 
-Cooperman, Roger and Petrunina V.V., A.E. (2026). *A Chebyshev Sum over Odd Prime Powers: The Sharp Constant Σ_p log p/pˢ and the Linear Independence of 1/log p.* XISOSIS. https://doi.org/10.5281/zenodo.[DOI-PLACEHOLDER]
+Cooperman, Roger and Petrunina V.V., A.E. (2026). *A Chebyshev Sum over Odd Prime Powers: The Sharp Constant Σ_p log p/pˢ and the Linear Independence of 1/log p.* XISOSIS. https://doi.org/10.5281/zenodo.25682803
 
 ## License
 

@@ -3,8 +3,8 @@
 Numerical companion to
 "A Chebyshev Sum over Odd Prime Powers: The Sharp Constant Σ_p log p/pˢ and the Linear Independence of 1/log p" (Roger Cooperman, A.E. Petrunina V.V., XISOSIS, 2026).
 
-GitHub: https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]
-DOI:    https://doi.org/10.5281/zenodo.[DOI-PLACEHOLDER]
+GitHub: https://github.com/teknoquants/-log-p
+DOI:    https://doi.org/10.5281/zenodo.25682803
 
 Checks (default s = 4):
   0. Theorem A identity: direct Delta_s(x) = psi(x) - G_s(x) versus

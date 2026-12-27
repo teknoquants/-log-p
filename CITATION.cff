@@ -11,8 +11,9 @@ date-released: 2026-12-26
 type: article
 publisher:
   name: XISOSIS
-repository-code: "https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]"
-doi: "10.5281/zenodo.[DOI-PLACEHOLDER]"
+repository-code: "https://github.com/teknoquants/-log-p"
+doi: "10.5281/zenodo.25682803"
+url: "https://doi.org/10.5281/zenodo.25682803"
 keywords:
   - Chebyshev function
   - prime zeta function
