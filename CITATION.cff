@@ -3,9 +3,10 @@ message: "If you use this work, please cite it as below."
 title: "A Chebyshev Sum over Odd Prime Powers: The Sharp Constant Σ_p log p/pˢ and the Linear Independence of 1/log p"
 authors:
   - family-names: Cooperman
-    given-names: R.
+    given-names: Roger
     orcid: "https://orcid.org/0009-0009-5011-2135"
   - name: "A.E. Petrunina V.V."
+    orcid: "https://orcid.org/0009-0002-4595-736X"
 date-released: 2026-12-26
 type: article
 publisher:
