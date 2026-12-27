@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{mathpazo}
+\usepackage[no-math]{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- colours: black pages, shiny gold, silver-white ----------
+\definecolor{bg}{HTML}{000000}
+\definecolor{gold}{HTML}{F3D27A}
+\definecolor{goldlight}{HTML}{FFE9A8}
+\definecolor{silver}{HTML}{ECECF1}
+\definecolor{panel}{HTML}{141416}
+\definecolor{codebg}{HTML}{101012}
+\pagecolor{bg}
+\color{silver}
+
+\titleformat{\section}{\Large\bfseries\color{gold}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{gold}}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{goldlight}}{}{0pt}{}[.]
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{gold}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{gold}XISOSIS · Institutional Research Paper}
+\fancyhead[R]{\small\color{gold}A Chebyshev Sum over Odd Prime Powers}
+\fancyfoot[C]{\small\color{gold}\thepage}
+
+% ---------- theorem environments in gold-framed panels ----------
+\newtheoremstyle{goldstyle}{4pt}{4pt}{\itshape}{}{\bfseries\color{gold}}{.}{0.5em}{}
+\theoremstyle{goldstyle}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheoremstyle{goldplain}{4pt}{4pt}{}{}{\bfseries\color{gold}}{.}{0.5em}{}
+\theoremstyle{goldplain}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem*{hypothesis}{Hypothesis LI}
+\tcolorboxenvironment{theorem}{enhanced,colback=panel,coltext=silver,colframe=gold,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\tcolorboxenvironment{hypothesis}{enhanced,colback=panel,coltext=silver,colframe=gold!60!black,boxrule=0.6pt,arc=2pt}
+\renewcommand{\qedsymbol}{\color{gold}$\blacksquare$}
+
+\lstdefinestyle{lean}{basicstyle=\ttfamily\color{silver},backgroundcolor=\color{codebg},
+  frame=single,rulecolor=\color{gold!50!black},keywordstyle=\color{gold}\bfseries,
+  commentstyle=\color{goldlight!70!gray}\itshape,
+  morekeywords={theorem,def,noncomputable,import,open,namespace,end,by,fun,have,show,calc,lemma,with,intro,exact,rw,unfold,constructor,obtain},
+  morecomment=[l]{--},morecomment=[s]{/-}{-/},columns=fullflexible,keepspaces=true,
+  breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\G}{\overline{G}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Res}{Res}
+
+\begin{document}
+
+% ======================= FRONT PAGE =======================
+\thispagestyle{empty}
+\begin{center}
+{\small\color{gold}\textsc{XISOSIS · Institutional Research Paper}}\\[2.2em]
+{\LARGE\bfseries\color{gold} A Chebyshev Sum over Odd Prime Powers:\\[0.4em]
+The Sharp Constant $\boldsymbol{\sum_p \log p/p^{s}}$\\[0.3em] and the Linear Independence of $\boldsymbol{1/\log p}$}\\[1.8em]
+{\large R.~Cooperman \quad·\quad A.E.~Petrunina V.V.}\\[0.6em]
+{\color{goldlight}Vienna · 26 December 2026}\\[1.4em]
+\begin{tcolorbox}[enhanced,colback=panel,coltext=silver,colframe=gold,boxrule=0.6pt,arc=2pt,width=0.86\textwidth]
+\centering\small
+\textbf{\color{gold}GitHub:} \texttt{https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]}\\[0.3em]
+\textbf{\color{gold}DOI:} \texttt{https://doi.org/10.5281/zenodo.[DOI-PLACEHOLDER]}
+\end{tcolorbox}
+\end{center}
+\vspace{0.8em}
+
+\begin{tcolorbox}[enhanced,colback=panel,coltext=silver,colframe=gold!70!black,boxrule=0.5pt,arc=2pt,title={\bfseries Abstract},coltitle=bg,colbacktitle=gold]
+For $s>1$ let $\G_s(x)=\sum_{p^m\le x}\log p\,\bigl(1-2p^{-s}\,[m\text{ odd}]\bigr)$, the Chebyshev function in which every odd prime power is damped by a ``center-vortex'' weight $p^{-s}$; for $s=4$ this is the expected SU(2) Wilson-loop observable of the prime-indexed lattice model of~\cite{CP}. We prove three results about the defect $\Delta_s=\psi-\G_s$.
+\textbf{(A)} An exact identity $\Delta_s(x)=P(s)\log x+R_s(x)$ in which $R_s(x)=\sum_p 2p^{-s}\log p\;g(\log x/\log p)$ is a superposition of one explicit sawtooth $g$ over all primes; consequently $|R_s(x)|<-P'(s)=\sum_p\log p/p^{s}$ for every $x$, and the logarithmic mean square of $R_s$ equals $P''(2s)/3$ exactly.
+\textbf{(B)} $R_s(e^u)$ has a symmetric limiting distribution of variance $P''(2s)/3$. If the numbers $1/\log p$ are linearly independent over $\Q$ (a consequence of Schanuel's conjecture, open for three or more primes) this distribution is that of $\sum_p p^{-s}\log p\;W_p$ with independent $W_p$ uniform on $[-1,1]$; it has a $C^\infty$ density, support $[P'(s),-P'(s)]$, and the bound in (A) is optimal. Unconditionally, $\limsup R_4\ge 0.0531$, against the bound $0.0606$.
+\textbf{(C)} $z$ times the Mellin transform of $\Delta_s$ equals $2\sum_p \log p\;p^{-s-z}/(1-p^{-2z})$; the imaginary axis is its natural boundary, and its radial residues there are exactly $i\omega$ times the Bohr--Fourier coefficients of $R_s$. Hence the Wilson spectral function $-\zeta'/\zeta-D_s$ is meromorphic on $\operatorname{Re}z>0$, carries every zero of $\zeta$ in the critical strip, and cannot be continued past $\operatorname{Re}z=0$.
+\end{tcolorbox}
+
+\newpage
+% ======================= 1. INTRODUCTION =======================
+\section{Introduction and statement of results}
+
+Throughout, $p$ and $q$ denote primes, $s>1$ is fixed, and
+\[
+P(s)=\sum_p p^{-s},\qquad A_s:=-P'(s)=\sum_p \frac{\log p}{p^{s}},\qquad P''(2s)=\sum_p\frac{\log^2 p}{p^{2s}}
+\]
+are the prime zeta function and its derivatives. We write $\psi(x)=\sum_{p^m\le x}\log p$ for Chebyshev's function.
+
+\begin{definition}[Vortex-weighted Chebyshev function]\label{def:G}
+For $x\ge 1$ put
+\[
+\G_s(x)\;=\;\sum_{p^m\le x}\log p\;\bigl(1-2p^{-s}\,\mathbf 1[m\text{ odd}]\bigr),
+\qquad
+\Delta_s(x)\;=\;\psi(x)-\G_s(x)\;=\;2\!\!\sum_{\substack{p^m\le x\\ m\text{ odd}}}\!\!\frac{\log p}{p^{s}} .
+\]
+\end{definition}
+
+\paragraph{Where $\G_s$ comes from}
+In the SU(2) Wilson-loop model of~\cite{CP}, primitive cycles $\gamma_p$ of length $\log p$ carry independent $\Z_2$ center signs $\sigma_p$ with $\mathbb P(\sigma_p=-1)=p^{-4}$, the $\mathrm{SO}(3)$ parts lock to the identity, and composite walks are discarded (``Rule~1''). The expected Wilson trace of $\gamma_p^{\,m}$ is then $\mathbb E[\sigma_p^m]=1-2p^{-4}[m\text{ odd}]$, so the ensemble-averaged observable is exactly $\G_4$. We keep Rule~1 as a modelling hypothesis; Proposition~\ref{prop:nogo} explains why center symmetry cannot replace it. Everything below concerns the arithmetic function $\G_s$ itself and is proved unconditionally unless Hypothesis~LI is invoked.
+
+\paragraph{Known input}
+Since $\Delta_s(x)=O(\log x)$ (see Theorem~\ref{thm:A}), von Koch's criterion~\cite{vK} gives at once $\G_s(x)-x=O(x^{1/2}\log^2x)\iff$ RH. This equivalence is classical and is not claimed here. Our results describe the finer structure of the defect.
+
+\subsection*{The sawtooth}
+Let $g:\R\to\R$ be the $2$-periodic function with $g(t)=-t/2$ on $[-1,1)$. Equivalently $g(t)=\lfloor (t+1)/2\rfloor-t/2$. It takes values in $(-\tfrac12,\tfrac12]$, has mean $0$ and mean square $\tfrac1{12}$ over a period, and
+\begin{equation}\label{eq:fourier}
+g(t)=\frac1\pi\sum_{k\ge1}\frac{(-1)^k}{k}\sin(\pi k t)=\sum_{k\neq0}\frac{(-1)^k}{2\pi i k}\,e^{i\pi k t}\qquad(t\notin 2\Z+1).
+\end{equation}
+
+\begin{theorem}[Exact remainder]\label{thm:A}
+For every $x\ge1$,
+\[
+\Delta_s(x)=P(s)\log x+R_s(x),\qquad R_s(x)=\sum_p \frac{2\log p}{p^{s}}\;g\!\Bigl(\frac{\log x}{\log p}\Bigr),
+\]
+the series converging absolutely and uniformly in $x$. Moreover:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $|R_s(x)|<A_s=-P'(s)$ for every $x\ge1$;
+\item $\displaystyle\lim_{U\to\infty}\frac1U\int_0^U R_s(e^u)\,du=0$ \; and \; $\displaystyle\lim_{U\to\infty}\frac1U\int_0^U R_s(e^u)^2\,du=\frac{P''(2s)}{3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{hypothesis}
+The numbers $1/\log 2,\ 1/\log 3,\ 1/\log 5,\dots,1/\log p,\dots$ are linearly independent over~$\Q$.
+\end{hypothesis}
+
+\noindent For two primes this holds, since $a/\log p=b/\log q$ would force $q^a=p^b$. For three or more primes it is open. It follows from Schanuel's conjecture, because a $\Q$-relation among the $1/\log p$ is a polynomial relation among the $\log p$; see~\cite{Graham,Lang,Wald}. It plays here the role that the linear independence of zeta ordinates plays in Rubinstein--Sarnak~\cite{RS}, but it lives on the prime side.
+
+\begin{theorem}[Limiting distribution]\label{thm:B}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item There is a Borel probability measure $\mu_s$ on $[-A_s,A_s]$ with
+$\frac1U\int_0^U f(R_s(e^u))\,du\to\int f\,d\mu_s$ for every continuous $f$. The measure $\mu_s$ is symmetric, with mean $0$ and variance $P''(2s)/3$.
+\item Unconditionally, $\displaystyle\limsup_{x\to\infty}R_s(x)\ \ge\ a_2+a_3-\sum_{p\ge5}a_p$ and $\liminf R_s\le-(a_2+a_3-\sum_{p\ge5}a_p)$, where $a_p=p^{-s}\log p$.
+\item Under Hypothesis LI, $\mu_s$ is the law of
+\[
+X_s=\sum_p \frac{\log p}{p^{s}}\,W_p,\qquad W_p \text{ i.i.d. uniform on }[-1,1].
+\]
+Hence $\mu_s$ has characteristic function $\prod_p \frac{\sin(a_p\xi)}{a_p\xi}$, a $C^\infty$ density, and support exactly $[-A_s,A_s]$. Also $\limsup_{x\to\infty}R_s(x)=A_s$ and $\liminf_{x\to\infty}R_s(x)=-A_s$, so the constant in Theorem~\ref{thm:A}(i) is optimal.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Mellin transform and natural boundary]\label{thm:C}
+For $\operatorname{Re}z>0$ let $D_s(z)=z\int_1^\infty\Delta_s(x)\,x^{-z-1}\,dx$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $\displaystyle D_s(z)=2\sum_p\frac{\log p\;p^{-s-z}}{1-p^{-2z}}$, and $D_s$ is holomorphic on $\operatorname{Re}z>0$.
+\item \emph{Radial residues.} For every $\omega\in\R$ the limit $\rho_s(\omega):=\lim_{\eps\downarrow0}\eps\,D_s(i\omega+\eps)$ exists. Explicitly $\rho_s(0)=P(s)$, $\rho_s(\pi k/\log p)=(-1)^k p^{-s}$ for $k\in\Z\setminus\{0\}$, and $\rho_s(\omega)=0$ otherwise.
+\item \emph{Natural boundary.} The imaginary axis is the natural boundary of $D_s$. That is, $D_s$ admits no analytic continuation to a neighbourhood of any point $i\omega$.
+\item \emph{Spectral duality.} For $\omega\neq0$, $\rho_s(\omega)=i\omega\,\widehat{R}_s(\omega)$, where $\widehat R_s(\omega)=\lim_{U\to\infty}\frac1U\int_0^U R_s(e^u)e^{-i\omega u}\,du$ is the Bohr--Fourier coefficient of the remainder.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[The Wilson spectral function]\label{cor:M}
+Let $M_s(z)=z\int_1^\infty \G_s(x)x^{-z-1}dx$ for $\operatorname{Re}z>1$. Then $M_s=-\zeta'/\zeta-D_s$ extends meromorphically to $\operatorname{Re}z>0$. Its poles there are exactly $z=1$ and the nontrivial zeros of $\zeta$. The line $\operatorname{Re}z=0$ is its natural boundary.
+\end{corollary}
+
+\paragraph{What is new, and what is classical}
+The tools are classical: Weyl equidistribution for linear flows, Bohr--Besicovitch almost periodicity~\cite{ANS}, and the Estermann--Dahlquist mechanism for natural boundaries of Euler-type series~\cite{Est,Dahl,BSP}. To our knowledge the following are new: the exact sawtooth representation of the remainder, the sharp constant $-P'(s)$, the exact mean square $P''(2s)/3$, the identification of the limiting law as a sum of independent uniforms under a reciprocal-logarithm independence hypothesis, and the duality between the boundary singularities of $D_s$ and the frequencies of $R_s$.
+
+% ======================= 2. MODEL =======================
+\section{The model, and why Rule 1 stays a hypothesis}
+
+In~\cite{CP} and its companion manuscript (see Section~\ref{sec:origins}), each primitive cycle $\gamma_j$ contains an interior edge $e_j$. A center flip on $e_j$ multiplies $U_{e_j}$ by $-I$, and the ``center-odd projector'' is
+$\Pi_{\rm odd}[\chi_U(\gamma)]=2^{-N}\sum_{\eps\in\{\pm1\}^N}\bigl(\prod_{j:M_j>0}\eps_j\bigr)\chi_{U^{(\eps)}}(\gamma)$,
+where $M_j$ is the number of traversals of $\gamma_j$ by the walk $\gamma$, in either orientation. Since $e_j$ lies on $\gamma_j$ only, a flip on $e_j$ contributes exactly $(-1)^{M_j}$ to the holonomy.
+
+\begin{proposition}[No-go for deriving Rule 1 from center symmetry]\label{prop:nogo}
+Let $\mu$ be any probability measure on gauge fields that is invariant under the center flip on each interior edge $e_j$. Then
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\mathbb E_\mu\bigl[\Pi_{\rm odd}\chi_U(\gamma)\bigr]=0$ for every closed walk $\gamma$ with $M(\gamma)\neq0$;
+\item $\mu(\sigma_{\gamma_j}=-1)=\tfrac12$ for every $j$.
+\end{enumerate}
+Conversely, if the signs are independent with $\mathbb P(\sigma_{\gamma_j}=-1)=p_j^{-4}$ and the $\mathrm{SO}(3)$ parts are trivial, the composite walk $\gamma_1\gamma_2$ has $\mathbb E[\Pi_{\rm odd}\chi_U(\gamma_1\gamma_2)]=(1-2\cdot2^{-4})(1-2\cdot3^{-4})\neq0$.
+\end{proposition}
+
+\begin{proof}
+A flip on $e_j$ multiplies $\chi_U(\gamma)$ by $(-1)^{M_j}$, so $\chi_{U^{(\eps)}}(\gamma)=\prod_j\eps_j^{M_j}\chi_U(\gamma)$ and
+$\Pi_{\rm odd}\chi_U(\gamma)=\chi_U(\gamma)\prod_{j:M_j>0}\tfrac12\bigl(1+(-1)^{M_j+1}\bigr)$.
+This is $0$ unless every active $M_j$ is odd. In that case pick an active $j$. The flip on $e_j$ preserves $\mu$ and sends $\chi_U(\gamma)\mapsto-\chi_U(\gamma)$, so the expectation is $0$. This proves (a). The same involution exchanges $\{\sigma_{\gamma_j}=1\}$ and $\{\sigma_{\gamma_j}=-1\}$, which proves (b). For the converse, $M(\gamma_1\gamma_2)=(1,1,0,\dots)$, so $\Pi_{\rm odd}$ acts as the identity and $\mathbb E[\sigma_1\sigma_2]=(1-2\cdot2^{-4})(1-2\cdot3^{-4})$.
+\end{proof}
+
+\noindent So the vortex weights $p^{-4}$ require the flip symmetry to be broken, and once it is broken, composite walks survive. Rule~1 is therefore an independent modelling input, which is how~\cite{CP} states it.
+
+% ======================= 3. THEOREM A =======================
+\section{Proof of Theorem A}
+
+\begin{lemma}\label{lem:count}
+For $t\ge0$, $\#\{m\ge1\text{ odd}:m\le t\}=\lfloor (t+1)/2\rfloor=t/2+g(t)$.
+\end{lemma}
+\begin{proof}
+The odd integers in $[1,t]$ are the odd integers in $[1,\lfloor t\rfloor]$. There are $\lfloor(\lfloor t\rfloor+1)/2\rfloor=\lfloor\lfloor t+1\rfloor/2\rfloor=\lfloor(t+1)/2\rfloor$ of them. The second equality is the definition of $g$.
+\end{proof}
+
+\begin{proof}[Proof of the identity and of (i)]
+Fix $x\ge1$ and write $t_p=\log x/\log p$. The condition $p^m\le x$ is equivalent to $m\le t_p$, so by Lemma~\ref{lem:count}
+\[
+\Delta_s(x)=\sum_p\frac{2\log p}{p^s}\Bigl(\frac{t_p}{2}+g(t_p)\Bigr)
+=\log x\sum_p p^{-s}+\sum_p\frac{2\log p}{p^s}\,g(t_p).
+\]
+Every prime appears, including $p>x$, for which $t_p<1$, the count is $0$, and the two terms cancel. Since $|g|\le\frac12$, the second series is dominated by $\sum_p p^{-s}\log p<\infty$ uniformly in $x$, which gives the identity. For (i), $|R_s(x)|\le\sum_p a_p\cdot 2|g(t_p)|\le A_s$. Equality would require $|g(t_p)|=\frac12$ for all $p$, i.e.\ $t_p$ an odd integer for every $p$. That is impossible: it fails for every $p>x$, where $|g(t_p)|=t_p/2<\frac12$, and at $x=1$ we have $R_s=0$.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+Put $\lambda_p=\log p$, $c_p=2a_p$, and $\tilde g(\theta)=g(2\theta)$, which is $1$-periodic. Then $g(u/\lambda_p)=\tilde g(\theta_p(u))$ with $\theta_p(u)=u/(2\lambda_p)\bmod1$. For $P\ge2$ let $F_P(u)=\sum_{p\le P}c_p\tilde g(\theta_p(u))$. Then
+\begin{equation}\label{eq:unif}
+\sup_{u\ge0}\bigl|R_s(e^u)-F_P(u)\bigr|\le\eps_P:=\sum_{p>P}a_p\longrightarrow0 .
+\end{equation}
+\emph{Diagonal terms.} $\tilde g(\theta_p(u))$ is periodic in $u$ with period $2\lambda_p$, so its time average tends to the period average: mean $0$, mean square $\frac12\int_{-1}^1 t^2/4\,dt=\frac1{12}$.
+
+\emph{Cross terms.} Let $p\neq q$. The frequencies $1/(2\lambda_p)$ and $1/(2\lambda_q)$ are rationally independent, since $a\lambda_q=b\lambda_p$ would force $q^a=p^b$. By Weyl's theorem~\cite{Weyl} the flow $u\mapsto(\theta_p(u),\theta_q(u))$ is equidistributed on $\mathbb T^2$. Equidistribution extends from continuous test functions to bounded functions that are continuous off a Haar-null set (approximate from above and below by continuous functions; this is the sense of ``Riemann integrable'' used throughout). The function $\tilde g(\theta)\tilde g(\theta')$ is of this kind: it is bounded and continuous off the two circles $\{\theta=\frac12\}$ and $\{\theta'=\frac12\}$. Therefore $\frac1U\int_0^U\tilde g(\theta_p)\tilde g(\theta_q)\,du\to(\int_0^1\tilde g)^2=0$.
+
+Hence $\frac1U\int_0^UF_P\to0$ and $\frac1U\int_0^UF_P^2\to\sum_{p\le P}c_p^2/12=\frac13\sum_{p\le P}\log^2p\,p^{-2s}$. By~\eqref{eq:unif}, replacing $F_P$ by $R_s(e^u)$ changes the first average by at most $\eps_P$. It changes the second by at most $2A_s\eps_P+\eps_P^2$, because $|R_s|,|F_P|\le A_s$. Letting $P\to\infty$ gives (ii).
+\end{proof}
+
+% ======================= 4. THEOREM B =======================
+\section{Proof of Theorem B}
+
+\begin{proof}[Proof of (i)]
+Fix $P$ and let $\boldsymbol\omega=(1/(2\lambda_p))_{p\le P}$. The closure $H_P$ of the orbit $\{u\boldsymbol\omega\bmod\Z^{\pi(P)}\}$ is a subtorus (a closed connected subgroup), and by Weyl's theorem the orbit is equidistributed in it with respect to Haar measure $m_P$. The discontinuities of $\Phi_P(\boldsymbol\theta)=\sum_{p\le P}c_p\tilde g(\theta_p)$ lie in $\bigcup_p\{\theta_p=\frac12\}$. Each coordinate $\theta_p$ restricts to a surjective character of $H_P$, so $\{\theta_p=\frac12\}\cap H_P$ is a coset of a closed proper subgroup. Such a set is $m_P$-null: a closed subgroup of positive measure would be open, hence all of the connected group $H_P$. Thus, for every continuous $f$, $f\circ\Phi_P$ is bounded and continuous off an $m_P$-null set, so equidistribution applies to it, and $\frac1U\int_0^Uf(F_P(u))\,du\to\int f\,d\mu_{s,P}$, where $\mu_{s,P}=(\Phi_P)_*m_P$.
+
+For $f$ Lipschitz with constant $L$,~\eqref{eq:unif} gives $\bigl|\frac1U\int_0^U f(R_s(e^u))\,du-\frac1U\int_0^Uf(F_P(u))\,du\bigr|\le L\eps_P$. So the $\limsup$ and $\liminf$ of the averages of $f(R_s)$ differ by at most $2L\eps_P$, which tends to $0$. The limit therefore exists for Lipschitz $f$, and by uniform approximation on $[-A_s,A_s]$ it exists for all continuous $f$. This defines $\mu_s$. The same estimate gives $|\int f\,d\mu_s-\int f\,d\mu_{s,P}|\le L\eps_P$, so $\mu_{s,P}\to\mu_s$ weakly.
+
+\emph{Symmetry.} $\boldsymbol\theta\mapsto-\boldsymbol\theta$ preserves $m_P$, and $\tilde g(-\theta)=-\tilde g(\theta)$ off the null set $\{\theta=\frac12\}$, so each $\mu_{s,P}$ is symmetric, and so is $\mu_s$. The mean and variance follow from Theorem~\ref{thm:A}(ii), since $R_s$ is bounded.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+The orbit of $(\theta_2,\theta_3)$ is dense in $\mathbb T^2$ (Kronecker), and it stays dense for $u\ge U_0$ for any $U_0$. Choose $u$ arbitrarily large with $\theta_2(u),\theta_3(u)\in(\frac12,\frac12+\delta)$. Then $2\theta_p\in(1,1+2\delta)$, so $c_p g\ge a_p(1-2\delta)$ for $p=2,3$, while every other term is at least $-a_p$. Let $\delta\to0$. The bound for $\liminf$ follows by symmetry, taking $\theta_2,\theta_3$ just below $\frac12$.
+\end{proof}
+
+\begin{proof}[Proof of (iii)]
+Under Hypothesis LI, $\boldsymbol\omega$ is rationally independent for every $P$, so $H_P=\mathbb T^{\pi(P)}$ and $\mu_{s,P}$ is the law of $\sum_{p\le P}c_p\tilde g(\Theta_p)$ with $\Theta_p$ i.i.d.\ uniform on $[0,1)$. Since $2\Theta_p$ is uniform on $[0,2)$ and $g$ is affine of slope $-\frac12$ on $[0,1)$ and on $[1,2)$, the variable $2\tilde g(\Theta_p)$ is uniform on $(-1,1]$. So $c_p\tilde g(\Theta_p)=a_pW_p$, and letting $P\to\infty$ gives $\mu_s=\mathrm{law}(X_s)$. The characteristic function is the product of the factors $\mathbb E e^{i\xi a_pW_p}=\sin(a_p\xi)/(a_p\xi)$. For every $K$, keeping $K$ factors gives $|\varphi(\xi)|\le\prod_{p\le p_K}(a_p|\xi|)^{-1}=O(|\xi|^{-K})$, so the density is $C^\infty$. The partial sum $Y_P=\sum_{p\le P}a_pW_p$ has a density that is positive on $(-S_P,S_P)$, where $S_P=\sum_{p\le P}a_p$. The tail $X_s-Y_P$ is independent of $Y_P$ and at most $\eps_P$ in absolute value. Hence $\operatorname{supp}\mu_s\supseteq[-S_P+\eps_P,\,S_P-\eps_P]$ for every $P$, and so $\operatorname{supp}\mu_s=[-A_s,A_s]$. Finally, every open neighbourhood $O$ of $\pm A_s$ has $\mu_s(O)>0$. By the portmanteau inequality, $\liminf_{U\to\infty}\frac1U\bigl|\{u\le U:R_s(e^u)\in O\}\bigr|\ge\mu_s(O)>0$, so $R_s(e^u)$ enters $O$ for arbitrarily large $u$. Combined with Theorem~\ref{thm:A}(i), this gives $\limsup R_s=A_s$ and $\liminf R_s=-A_s$.
+\end{proof}
+
+\begin{remark}
+For $s=4$: $a_2+a_3=\frac{\log2}{16}+\frac{\log3}{81}\approx0.056885$ and $A_4\approx0.060608$, so (ii) gives $\limsup R_4\ge0.0531\approx0.88\,A_4$ unconditionally. Closing the remaining gap to $A_4$ would follow from showing $\sup\operatorname{supp}\mu_4=A_4$, and without Hypothesis LI we do not know how to do this. For general $s$ the bound in (ii) is informative only when $2(a_2+a_3)>A_s$; this holds at $s=4$ but fails as $s\to1^+$.
+\end{remark}
+
+% ======================= 5. THEOREM C =======================
+\section{Proof of Theorem C and Corollary~\ref{cor:M}}
+
+\begin{proof}[Proof of (i)]
+Since $\Delta_s(x)=O(\log x)$, the integral converges absolutely for $\operatorname{Re}z>0$. Write $\Delta_s=\sum_{p,\,m\text{ odd}}2a_p\mathbf 1[x\ge p^m]$ and use $z\int_{p^m}^\infty x^{-z-1}dx=p^{-mz}$. The double series converges absolutely: with $\sigma=\operatorname{Re}z$, $\sum_{m\text{ odd}}p^{-m\sigma}=p^{-\sigma}/(1-p^{-2\sigma})\le C_\sigma$, uniformly in $p$. So the interchange of sum and integral is justified, and summing the geometric series gives the formula. On $\operatorname{Re}z\ge\sigma_0>0$ the terms are bounded by $C_{\sigma_0}a_p$, so the convergence is locally uniform and $D_s$ is holomorphic.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+Let $T_q(z)=2\lambda_q q^{-s}q^{-z}/(1-q^{-2z})$. For real $\eps\in(0,1]$ and any $\omega$, use $|1-re^{i\phi}|\ge1-r$ and $a/(1-e^{-a})\le1+a$ for $a\ge0$:
+\[
+\eps\,|T_q(i\omega+\eps)|\le 2\lambda_q q^{-s}\frac{\eps}{1-q^{-2\eps}}\le q^{-s}(1+2\eps\lambda_q)\le q^{-s}(1+2\log q),
+\]
+which is summable over $q$. The factor $1-q^{-2z}$ vanishes at $z=i\omega$ exactly when $\omega\in(\pi/\lambda_q)\Z$, and the zero is simple with derivative $2\lambda_q$ there. If $\omega=\pi k/\lambda_q$, then $q^{-i\omega}=(-1)^k$ and $\eps T_q(i\omega+\eps)\to 2\lambda_q q^{-s}(-1)^k/(2\lambda_q)=(-1)^kq^{-s}$. Otherwise $T_q$ is continuous at $i\omega$ and $\eps T_q\to0$. Now count the primes involved. For $\omega=0$, every $q$ contributes $q^{-s}$, giving $P(s)$. For $\omega=\pi k/\lambda_p$ with $k\neq0$, only $q=p$ contributes, because $\pi k/\lambda_p=\pi l/\lambda_q$ forces $q^k=p^l$. Dominated convergence finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of (iii)]
+The set $\{\pi k/\log p:\ p\text{ prime},\ k\in\Z\setminus\{0\}\}$ is dense in $\R$: given $\omega$ and $\delta>0$, take $p$ with $\pi/\log p<\delta$ and a suitable $k\neq0$ (for $\omega$ near $0$ take $k=\pm1$ and $p$ large). Suppose $D_s$ continued analytically to a disc $B$ about some $i\omega_0$. Then it would be bounded on a smaller closed disc $B'\subset B$. Choose $z_0=i\pi k/\log p$ in the interior of $B'$, with $k\neq0$. Then $z_0+\eps\in B'\cap\{\operatorname{Re}z>0\}$ for small $\eps>0$, and by (ii) $|D_s(z_0+\eps)|\sim p^{-s}/\eps\to\infty$ as $\eps\downarrow0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of (iv)]
+By~\eqref{eq:fourier}, $c_p\,g(u/\lambda_p)$ has Bohr--Fourier coefficient $c_p(-1)^k/(2\pi ik)$ at $\omega=\pi k/\lambda_p$ ($k\neq0$), and $0$ at every other frequency. Bohr coefficients are continuous under uniform limits, and~\eqref{eq:unif} holds. The frequencies of distinct primes never coincide. Together these give $\widehat R_s(\pi k/\lambda_p)=2a_p(-1)^k/(2\pi ik)$, and $\widehat R_s(\omega)=0$ off this set. Then $i\omega\widehat R_s(\omega)=i\frac{\pi k}{\lambda_p}\cdot\frac{2\lambda_pp^{-s}(-1)^k}{2\pi ik}=(-1)^kp^{-s}=\rho_s(\omega)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:M}]
+For $\operatorname{Re}z>1$, $z\int_1^\infty\psi(x)x^{-z-1}dx=-\zeta'(z)/\zeta(z)$, so $M_s=-\zeta'/\zeta-D_s$ there. The function $-\zeta'/\zeta$ is meromorphic on $\mathbb C$. In $\operatorname{Re}z>0$ its poles are $z=1$ and the nontrivial zeros, and it is holomorphic near the imaginary axis, because $\zeta$ has no zeros on $\operatorname{Re}z=0$ and $\zeta(0)=-\frac12$. Since $D_s$ is holomorphic on $\operatorname{Re}z>0$ with natural boundary $i\R$, the claims follow.
+\end{proof}
+
+\begin{remark}[Reading Theorem C physically]
+The ensemble-averaged Wilson observable ``sees'' every zero of $\zeta$ in the critical strip as a pole of $M_s$. Its spectral function nevertheless differs from $-\zeta'/\zeta$ by a term that cannot be continued across $\operatorname{Re}z=0$. The obstruction is precisely the oscillation of the vortex remainder: by (iv), each boundary singularity $i\pi k/\log p$ is a frequency of $R_s$, weighted by the vortex probability $p^{-s}$.
+\end{remark}
+
+% ======================= 6. NUMERICS =======================
+\section{Numerical illustration}
+
+For $s=4$: $P(4)\approx0.07699314$~\cite{Fro}, $A_4=-P'(4)\approx0.06060763$, and $P''(8)/3\approx6.894\times10^{-4}$. By Theorem~\ref{thm:A}(ii), the root-mean-square size of $R_4$ in $\log x$ is therefore $\approx0.0263$. The table reproduces values from the companion manuscript (Section~\ref{sec:origins}). We recomputed the row $x=10$ by hand from the series in Theorem~\ref{thm:A}. The contributions of $p=2,3,5,7$ and of $p>10$ are $+0.02937$, $-0.00130$, $+0.00147$, $+0.00066$ and $-0.00030$, totalling $0.0299$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\color{gold}$x$ & \color{gold}$\Delta_4(x)$ & \color{gold}$P(4)\log x$ & \color{gold}$R_4(x)$ & \color{gold}$|R_4|/A_4$\\
+\midrule
+$10$ & $0.2072$ & $0.1773$ & $+0.0299$ & $0.49$\\
+$10^2$ & $0.3216$ & $0.3546$ & $-0.0329$ & $0.54$\\
+$10^3$ & $0.5288$ & $0.5318$ & $-0.0030$ & $0.05$\\
+$10^4$ & $0.7350$ & $0.7091$ & $+0.0259$ & $0.43$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The companion script \texttt{validate\_vortex\_chebyshev.py} checks these consequences numerically; none is needed for the proofs. A reduced run (primes $\le200$ in the series, $0\le u\le50$, $5\times10^4$ grid points) gave the following. The direct $\Delta_4(x)$ agrees with $P(4)\log x+R_4(x)$ to within $3\times10^{-8}$ for $x=10,\dots,10^5$, inside the truncation error. The grid maximum of $|R_4|/A_4$ was $0.955$. The logarithmic mean square was $1.004\,P''(8)/3$. The Kolmogorov distance between the empirical law of $R_4(e^u)$ and the law of $X_4$ was $0.006$. The default run in the script uses larger sizes.
+
+% ======================= 7. ORIGINS =======================
+\section{Origins}\label{sec:origins}
+
+This paper consolidates and corrects a sequence of working manuscripts. Every statement above is either new or re-proved here; nothing is imported from them without proof.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.31\textwidth}p{0.30\textwidth}p{0.31\textwidth}@{}}
+\toprule
+\color{gold}Working manuscript & \color{gold}Claim there & \color{gold}Fate here\\
+\midrule
+Center-Symmetry Decoupling \& Prime-Zeta Drift, Thm 1 & Rule 1 derived from center symmetry & Refuted; replaced by Proposition~\ref{prop:nogo}; Rule 1 kept as hypothesis\\
+same, Thm 2 & $\Delta=P(4)\log x+O(1)$, $|R|\le-P'(4)+\frac{\log x}{3\lfloor x\rfloor^3}$ & Sharpened to the exact identity, the bound $|R|<-P'(4)$, and the mean square (Thm~\ref{thm:A})\\
+same, Cor.~3 & RH equivalence & Classical (von Koch); one sentence in \S1\\
+Conjecture 3 note & RG drift cancellation; truncation threshold & Drift: true by construction, omitted. Threshold: a von Koch\,+\,Littlewood exercise, omitted\\
+Conjectures 4--5 note & Monte Carlo variance; Mellin/$L^2$ bounds & Variance: omitted (one configuration suffices). Mellin: replaced by Thm~\ref{thm:C}\\
+Conjectures 5--8 notes & Zero detector; two- and four-point correlations & Withdrawn: error terms exceed main terms\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{\color{gold}Repository:} \texttt{https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]}\\
+\textbf{\color{gold}DOI:} \texttt{10.5281/zenodo.[DOI-PLACEHOLDER]}
+
+% ======================= APPENDIX: LEAN =======================
+\appendix
+\section{Lean 4 formalization}
+
+\paragraph{Scope}
+The Lean code covers the finite, combinatorial and one-variable steps: the odd-exponent count (Lemma~\ref{lem:count}), the sawtooth's periodicity and bound, the finite form of Theorem~\ref{thm:A}(i), the period integrals behind the constants $0$ and $\frac1{12}$, and the distinctness of prime-power frequencies used in Theorems~\ref{thm:A}--\ref{thm:C}. The infinite-dimensional steps (Weyl equidistribution, limiting distributions, natural boundary) are not formalized.
+
+\paragraph{A.1 Core Lean (verified)}
+Checked with Lean~4.14.0, core library only.
+\begin{lstlisting}[style=lean]
+/-- Number of odd integers m with 1 ≤ m ≤ n. -/
+def oddCount : Nat → Nat
+  | 0 => 0
+  | n + 1 => oddCount n + (if (n + 1) % 2 = 1 then 1 else 0)
+
+theorem oddCount_eq : ∀ n : Nat, oddCount n = (n + 1) / 2
+  | 0 => rfl
+  | n + 1 => by
+      rw [oddCount, oddCount_eq n]
+      split <;> omega
+
+/-- 2·oddCount n − n ∈ {0, 1}: the integer shadow of the sawtooth bound. -/
+theorem two_oddCount_sub (n : Nat) :
+    2 * oddCount n = n ∨ 2 * oddCount n = n + 1 := by
+  rw [oddCount_eq]; omega
+\end{lstlisting}
+
+\paragraph{A.2 Mathlib (provided for independent checking)}
+These lemmas need Mathlib, which could not be compiled in the authors' environment. They are written for current Mathlib and are provided for independent checking.
+\begin{lstlisting}[style=lean]
+import Mathlib
+
+namespace VortexChebyshev
+
+/-- The 2-periodic sawtooth g(t) = ⌊(t+1)/2⌋ − t/2. -/
+noncomputable def saw (t : ℝ) : ℝ := (⌊(t + 1) / 2⌋ : ℝ) - t / 2
+
+/-- Lemma 3.1 in real form: ⌊(t+1)/2⌋ = t/2 + g(t). -/
+theorem count_eq_half_add_saw (t : ℝ) : (⌊(t + 1) / 2⌋ : ℝ) = t / 2 + saw t := by
+  unfold saw; ring
+
+theorem saw_add_two (t : ℝ) : saw (t + 2) = saw t := by
+  unfold saw
+  have h : (t + 2 + 1) / 2 = (t + 1) / 2 + 1 := by ring
+  rw [h, Int.floor_add_one]
+  push_cast
+  ring
+
+theorem saw_bound (t : ℝ) : -1/2 < saw t ∧ saw t ≤ 1/2 := by
+  unfold saw
+  have h1 := Int.floor_le ((t + 1) / 2)
+  have h2 := Int.lt_floor_add_one ((t + 1) / 2)
+  constructor <;> linarith
+
+theorem abs_saw_le (t : ℝ) : |saw t| ≤ 1/2 := by
+  obtain ⟨h1, h2⟩ := saw_bound t
+  exact abs_le.mpr ⟨by linarith, h2⟩
+
+theorem saw_eq_on (t : ℝ) (h0 : -1 ≤ t) (h1 : t < 1) : saw t = -t / 2 := by
+  unfold saw
+  have h : ⌊(t + 1) / 2⌋ = 0 := by
+    rw [Int.floor_eq_zero_iff, Set.mem_Ico]
+    constructor <;> linarith
+  rw [h]
+  simp
+
+/-- Finite form of Theorem A(i): |Σ 2 a_i g(t_i)| ≤ Σ a_i. -/
+theorem remainder_partial_bound {ι : Type*} (S : Finset ι) (a t : ι → ℝ)
+    (ha : ∀ i, 0 ≤ a i) :
+    |∑ i ∈ S, 2 * a i * saw (t i)| ≤ ∑ i ∈ S, a i := by
+  calc |∑ i ∈ S, 2 * a i * saw (t i)|
+      ≤ ∑ i ∈ S, |2 * a i * saw (t i)| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ i ∈ S, a i := by
+        apply Finset.sum_le_sum
+        intro i _
+        have hs := abs_saw_le (t i)
+        have hai := ha i
+        rw [abs_mul, abs_of_nonneg (by linarith : (0:ℝ) ≤ 2 * a i)]
+        nlinarith [mul_nonneg hai (by linarith : (0:ℝ) ≤ 1/2 - |saw (t i)|)]
+
+/-- Distinct frequencies (Theorems A(ii), C(ii)): q^k ≠ p^l for p ≠ q, l ≠ 0. -/
+theorem prime_pow_ne {p q k l : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) (hl : l ≠ 0) : q ^ k ≠ p ^ l := by
+  intro h
+  have hdvd : p ∣ q ^ k := by rw [h]; exact dvd_pow_self p hl
+  exact hpq ((Nat.prime_dvd_prime_iff_eq hp hq).mp (hp.dvd_of_dvd_pow hdvd))
+
+/-- Period integrals: mean 0 and mean square 1/12 of g on [−1, 1). -/
+theorem saw_mean_zero : ∫ t in (-1:ℝ)..1, (-t / 2) = 0 := by
+  rw [intervalIntegral.integral_div, intervalIntegral.integral_neg, integral_id]
+  norm_num
+
+theorem saw_mean_square : (1/2 : ℝ) * ∫ t in (-1:ℝ)..1, (t / 2) ^ 2 = 1 / 12 := by
+  have : (fun t : ℝ => (t / 2) ^ 2) = fun t => t ^ 2 / 4 := by
+    funext t; ring
+  rw [this, intervalIntegral.integral_div, integral_pow]
+  norm_num
+
+end VortexChebyshev
+\end{lstlisting}
+
+% ======================= REFERENCES =======================
+\begin{thebibliography}{99}\color{silver}
+\bibitem{CP} R.~Cooperman and A.E.~Petrunina V.V., \emph{From Quantum Mechanics to Prime Counting: SU(2) Wilson Loops and the Riemann Hypothesis}, XISOSIS Institutional Research Paper, Vienna, December 2026, DOI 10.5281/zenodo.25175854.
+\bibitem{ANS} A.~Akbary, N.~Ng and M.~Shahabi, Limiting distributions of the classical error terms of prime number theory, \emph{Q.~J.~Math.} 65 (2014), 743--780.
+\bibitem{BSP} G.~Bhowmik and J.-C.~Schlage-Puchta, Natural boundaries of Dirichlet series, \emph{Funct.\ Approx.\ Comment.\ Math.} 37 (2007), 17--29.
+\bibitem{Dahl} G.~Dahlquist, On the analytic continuation of Eulerian products, \emph{Ark.\ Mat.} 1 (1952), 533--554.
+\bibitem{Est} T.~Estermann, On certain functions represented by Dirichlet series, \emph{Proc.\ London Math.\ Soc.} 27 (1928), 435--448.
+\bibitem{Fro} C.-E.~Fröberg, On the prime zeta function, \emph{BIT} 8 (1968), 187--202.
+\bibitem{Graham} arXiv:2201.11274, \emph{On a conjecture of Graham on the $p$-divisibility of central binomial coefficients} (remarks that $\Q$-independence of $1/\log2,1/\log p_1,\dots,1/\log p_r$ is not known in general but follows from Schanuel's conjecture).
+\bibitem{Lang} S.~Lang, \emph{Introduction to Transcendental Numbers}, Addison-Wesley, 1966.
+\bibitem{RS} M.~Rubinstein and P.~Sarnak, Chebyshev's bias, \emph{Experiment.\ Math.} 3 (1994), 173--197.
+\bibitem{vK} H.~von Koch, Sur la distribution des nombres premiers, \emph{Acta Math.} 24 (1901), 159--182.
+\bibitem{Wald} M.~Waldschmidt, Schanuel's conjecture: algebraic independence of transcendental numbers, Colloquium De Giorgi, 2014.
+\bibitem{Weyl} H.~Weyl, Über die Gleichverteilung von Zahlen mod.\ Eins, \emph{Math.\ Ann.} 77 (1916), 313--352.
+\end{thebibliography}
+
+\end{document}

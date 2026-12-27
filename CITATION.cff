@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A Chebyshev Sum over Odd Prime Powers: The Sharp Constant Σ_p log p/pˢ and the Linear Independence of 1/log p"
+authors:
+  - family-names: Cooperman
+    given-names: R.
+    orcid: "https://orcid.org/0009-0009-5011-2135"
+  - name: "A.E. Petrunina V.V."
+date-released: 2026-12-26
+type: article
+publisher:
+  name: XISOSIS
+repository-code: "https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]"
+doi: "10.5281/zenodo.[DOI-PLACEHOLDER]"
+keywords:
+  - Chebyshev function
+  - prime zeta function
+  - almost periodic functions
+  - limiting distribution
+  - natural boundary
+  - Schanuel conjecture
+  - SU(2) Wilson loops
+license: MIT
