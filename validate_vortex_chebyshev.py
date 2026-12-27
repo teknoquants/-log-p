@@ -5,6 +5,7 @@ Numerical companion to
 
 GitHub: https://github.com/teknoquants/-log-p
 DOI:    https://doi.org/10.5281/zenodo.25682803
+alphaXiv: https://www.alphaxiv.org/abs/2612.chebyshev-prime-powers-sharp-constant
 
 Checks (default s = 4):
   0. Theorem A identity: direct Delta_s(x) = psi(x) - G_s(x) versus

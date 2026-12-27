@@ -1,9 +1,10 @@
 # A Chebyshev Sum over Odd Prime Powers: The Sharp Constant Σ_p log p/pˢ and the Linear Independence of 1/log p
 
-**Roger Cooperman · A.E. Petrunina V.V.** — XISOSIS Institutional Research Paper, Vienna, 26 December 2026
+**Roger Cooperman** (ORCID https://orcid.org/0009-0009-5011-2135) · **A.E. Petrunina V.V.** (ORCID https://orcid.org/0009-0002-4595-736X) — XISOSIS Institutional Research Paper, Vienna, 26 December 2026
 
 - GitHub: https://github.com/teknoquants/-log-p
 - DOI: https://doi.org/10.5281/zenodo.25682803
+- alphaXiv: https://www.alphaxiv.org/abs/2612.chebyshev-prime-powers-sharp-constant
 
 ## The object
 
@@ -32,7 +33,7 @@ This paper consolidates and corrects earlier working manuscripts on the Wilson-l
 
 ## Citation
 
-Cooperman, Roger and Petrunina V.V., A.E. (2026). *A Chebyshev Sum over Odd Prime Powers: The Sharp Constant Σ_p log p/pˢ and the Linear Independence of 1/log p.* XISOSIS. https://doi.org/10.5281/zenodo.25682803
+Cooperman, Roger and Petrunina V.V., A.E. (2026). *A Chebyshev Sum over Odd Prime Powers: The Sharp Constant Σ_p log p/pˢ and the Linear Independence of 1/log p.* XISOSIS. https://doi.org/10.5281/zenodo.25682803 · https://www.alphaxiv.org/abs/2612.chebyshev-prime-powers-sharp-constant
 
 ## License
 
